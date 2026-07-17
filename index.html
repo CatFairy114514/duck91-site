@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>九头蛇游戏</title>
+<title>Hydra Game Rewrite</title>
 <style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;max-width:736px;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
 </head>
 <body>
-<iframe sandbox="allow-scripts" referrerpolicy="no-referrer" title="九头蛇游戏" srcdoc="&lt;!doctype html&gt;
+<iframe sandbox="allow-scripts" referrerpolicy="no-referrer" title="Hydra Game Rewrite" srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
 &lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
 &lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
-&lt;title&gt;九头蛇游戏&lt;/title&gt;
+&lt;title&gt;Hydra Game Rewrite&lt;/title&gt;
 &lt;style&gt;:root {
   color-scheme: light dark;
   background-color: var(--background) !important;
@@ -868,7 +868,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     &lt;div class=&quot;hydra-game-layout&quot;&gt;
       &lt;div class=&quot;card hydra-stage-card&quot;&gt;
         &lt;canvas id=&quot;game-canvas&quot; class=&quot;game-canvas&quot; role=&quot;img&quot; aria-label=&quot;九头蛇树形结构&quot;&gt;&lt;/canvas&gt;
-        &lt;div class=&quot;text-small text-muted&quot;&gt;蓝球是末端头。拖动旋转；Shift + 拖动平移；滚轮缩放；点击蓝球选择。&lt;/div&gt;
+        &lt;div class=&quot;text-small text-muted&quot;&gt;蓝球是末端头。单指拖动旋转；双指捏合缩放、双指平移；滚轮缩放；点击蓝球选择。&lt;/div&gt;
       &lt;/div&gt;
 
       &lt;div class=&quot;card hydra-control-card&quot;&gt;
@@ -1118,6 +1118,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     const camera = { yaw: -0.62, pitch: -0.24, zoom: 1, panX: 0, panY: 0, distance: 40 };
     const pointers = new Map();
     let drag = null;
+    let pinch = null;
     let tutorialPhase = 0;
     let tutorialRemaining = 3;
     const birthTimes = new Map();
@@ -1553,17 +1554,64 @@ html&gt;body{padding:0}&lt;/style&gt;
       return { x: event.clientX - rect.left, y: event.clientY - rect.top };
     };
 
+    const clampZoom = (zoom) =&gt; Math.max(0.04, Math.min(80, zoom));
+    const beginDrag = (pointerId, point, pan = false, moved = false) =&gt; {
+      drag = { pointerId, ...point, startX: point.x, startY: point.y, moved, pan };
+    };
+    const getPinchPoints = () =&gt; [...pointers.values()].slice(0, 2);
+    const startPinch = () =&gt; {
+      const [first, second] = getPinchPoints();
+      if (!first || !second) return;
+      const centerX = (first.x + second.x) / 2;
+      const centerY = (first.y + second.y) / 2;
+      pinch = {
+        distance: Math.max(8, Math.hypot(second.x - first.x, second.y - first.y)),
+        centerX,
+        centerY,
+        zoom: camera.zoom,
+        panX: camera.panX,
+        panY: camera.panY,
+      };
+    };
+    const updatePinch = () =&gt; {
+      const [first, second] = getPinchPoints();
+      if (!first || !second) return;
+      if (!pinch) startPinch();
+      if (!pinch) return;
+      const distance = Math.max(8, Math.hypot(second.x - first.x, second.y - first.y));
+      const centerX = (first.x + second.x) / 2;
+      const centerY = (first.y + second.y) / 2;
+      camera.zoom = clampZoom(pinch.zoom * (distance / pinch.distance));
+      camera.panX = pinch.panX + centerX - pinch.centerX;
+      camera.panY = pinch.panY + centerY - pinch.centerY;
+    };
+
     canvas.addEventListener(&quot;pointerdown&quot;, (event) =&gt; {
+      if (event.pointerType === &quot;touch&quot;) event.preventDefault();
       const point = pointerPosition(event);
       pointers.set(event.pointerId, point);
       canvas.setPointerCapture(event.pointerId);
-      drag = { ...point, startX: point.x, startY: point.y, moved: false, pan: event.shiftKey || event.button !== 0 };
+      if (pointers.size &gt;= 2) {
+        if (drag) drag.moved = true;
+        drag = null;
+        startPinch();
+      } else {
+        pinch = null;
+        beginDrag(event.pointerId, point, event.shiftKey || event.button !== 0);
+      }
     });
 
     canvas.addEventListener(&quot;pointermove&quot;, (event) =&gt; {
-      if (!pointers.has(event.pointerId) || !drag) return;
+      if (!pointers.has(event.pointerId)) return;
+      if (event.pointerType === &quot;touch&quot;) event.preventDefault();
       const point = pointerPosition(event);
       pointers.set(event.pointerId, point);
+      if (pointers.size &gt;= 2) {
+        updatePinch();
+        drawTree();
+        return;
+      }
+      if (!drag || drag.pointerId !== event.pointerId) return;
       const dx = point.x - drag.x;
       const dy = point.y - drag.y;
       if (Math.hypot(point.x - drag.startX, point.y - drag.startY) &gt; 4) drag.moved = true;
@@ -1581,9 +1629,22 @@ html&gt;body{padding:0}&lt;/style&gt;
 
     const finishPointer = (event) =&gt; {
       const point = pointerPosition(event);
-      const didClick = drag &amp;&amp; !drag.moved;
+      const endingDrag = drag &amp;&amp; drag.pointerId === event.pointerId ? drag : null;
+      const didClick = event.type === &quot;pointerup&quot; &amp;&amp; endingDrag &amp;&amp; !endingDrag.moved &amp;&amp; !pinch;
       pointers.delete(event.pointerId);
+      if (pointers.size &gt;= 2) {
+        drag = null;
+        startPinch();
+        return;
+      }
+      if (pointers.size === 1) {
+        const [pointerId, remainingPoint] = [...pointers.entries()][0];
+        pinch = null;
+        beginDrag(pointerId, remainingPoint, false, true);
+        return;
+      }
       drag = null;
+      pinch = null;
       if (!didClick) return;
       const hit = [...screenNodes].reverse().find((item) =&gt; item.isLeaf &amp;&amp; Math.hypot(item.x - point.x, item.y - point.y) &lt;= item.radius + 6);
       if (hit) selectLeaf(hit.node.id);
@@ -1595,7 +1656,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     canvas.addEventListener(&quot;wheel&quot;, (event) =&gt; {
       event.preventDefault();
       const factor = Math.exp(-event.deltaY * 0.0012);
-      camera.zoom = Math.max(0.04, Math.min(80, camera.zoom * factor));
+      camera.zoom = clampZoom(camera.zoom * factor);
       drawTree();
     }, { passive: false });
 
