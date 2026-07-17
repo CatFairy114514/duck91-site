@@ -1,0 +1,1870 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>九头蛇游戏</title>
+<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;max-width:736px;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+</head>
+<body>
+<iframe sandbox="allow-scripts" referrerpolicy="no-referrer" title="九头蛇游戏" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;九头蛇游戏&lt;/title&gt;
+&lt;style&gt;:root {
+  color-scheme: light dark;
+  background-color: var(--background) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: light-dark(rgb(255 255 255), rgb(24 24 24));
+  --foreground: light-dark(rgb(26 28 31), rgb(255 255 255));
+  --card: color-mix(in oklab, var(--foreground) 5%, transparent);
+  --card-foreground: var(--foreground);
+  --popover: light-dark(rgb(255 255 255), rgb(45 45 45));
+  --popover-foreground: var(--foreground);
+  --primary: light-dark(rgb(51 156 255), rgb(131 195 255));
+  --primary-foreground: light-dark(rgb(255 255 255), rgb(13 13 13));
+  --secondary: light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%));
+  --secondary-foreground: var(--foreground);
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: light-dark(
+    rgb(26 28 31 / 49.4%),
+    rgb(255 255 255 / 49.8%)
+  );
+  --accent: light-dark(rgb(229 242 255), rgb(13 39 63));
+  --accent-foreground: var(--primary);
+  --destructive: light-dark(rgb(226 85 7), rgb(255 133 73));
+  --border: light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%));
+  --input: light-dark(
+    rgb(26 28 31 / 11.8%),
+    color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+  );
+  --ring: light-dark(rgb(51 156 255), rgb(131 195 255 / 76%));
+  --font-size-base: 14px;
+  --viz-series-1: var(--primary);
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  --font-sans: -apple-system, system-ui, &quot;Segoe UI&quot;, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;,
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 430;
+  --font-weight-medium: 500;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --radius: 12.5px;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 1.6);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 17 17&#x27;%3E%3Cpath d=&#x27;M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z&#x27;/%3E%3C/svg%3E&quot;);
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+  --color-background-primary: var(--background);
+  --color-text-primary: var(--foreground);
+  --color-border-secondary: var(--border);
+}
+
+:root[data-theme=&quot;light&quot;] {
+  color-scheme: light;
+}
+
+:root[data-theme=&quot;dark&quot;] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html &gt; body {
+  margin: 0;
+  padding: 5px;
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-normal);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: pointer;
+  font-weight: var(--viz-font-weight-medium);
+  text-decoration: none;
+  text-underline-offset: 2px;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.3;
+}
+
+b,
+strong,
+th {
+  font-weight: var(--font-weight-medium);
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: superellipse(1.5);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.table-responsive &gt; .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead th {
+  padding-block: 8px;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 16%, transparent);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 6px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align=&quot;right&quot;]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align=&quot;center&quot;]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: superellipse(1.5);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+#widget &gt; :not(.card) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--popover-foreground);
+  background: var(--popover);
+  box-shadow: none;
+  font-size: var(--font-size-tooltip);
+  line-height: var(--line-height-tooltip);
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.viz-badge {
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  color: var(--accent-foreground);
+  background: var(--accent);
+  font-weight: var(--font-weight-medium);
+}
+
+small,
+.text-small,
+.viz-badge {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls &gt; .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls &gt; .form-label &gt; :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+.btn {
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.btn-primary {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: padding-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: padding-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--foreground);
+  background: var(--secondary);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type=&quot;file&quot;] {
+  padding: 0;
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control[type=&quot;file&quot;]::file-selector-button {
+  min-height: 26px;
+  margin-right: 8px;
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+}
+
+.form-control[type=&quot;file&quot;]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type=&quot;color&quot;] {
+  width: 40px;
+  height: 28px;
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: superellipse(1.5);
+}
+
+textarea.form-control {
+  height: auto;
+  min-height: 72px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  margin: 0;
+  padding: 0 32px 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted-foreground) 50%),
+    linear-gradient(135deg, var(--muted-foreground) 50%, transparent 50%);
+  background-position:
+    calc(100% - 14px) 50%,
+    calc(100% - 10px) 50%;
+  background-repeat: no-repeat;
+  background-size: 4px 4px;
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-select:focus-visible {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-check {
+  display: flex;
+  min-height: 20px;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+  border-color: var(--input);
+  border-radius: var(--radius-sm);
+  corner-shape: superellipse(1.5);
+  background-color: var(--secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;]:checked {
+  border-color: var(--primary);
+  background-color: var(--primary);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: &quot;&quot;;
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+}
+
+.form-check-input[type=&quot;radio&quot;] {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+}
+
+.form-check-input[type=&quot;radio&quot;]:checked {
+  border: 2px solid var(--primary);
+  background:
+    radial-gradient(circle, var(--primary-foreground) 0 2.5px, transparent 3px),
+    var(--primary);
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+  box-shadow: var(--shadow-sm);
+  content: &quot;&quot;;
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--primary);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 28px;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  outline: none;
+  border: 0;
+  accent-color: var(--primary);
+  background: linear-gradient(
+      color-mix(in srgb, var(--foreground) 7%, transparent),
+      color-mix(in srgb, var(--foreground) 7%, transparent)
+    )
+    center / 100% 2px no-repeat;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+}
+
+.form-range:focus-visible::-webkit-slider-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range::-moz-range-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+    [aria-pressed=&quot;true&quot;],
+    [aria-selected=&quot;true&quot;],
+    .is-selected
+  ) {
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+
+.btn.viz-tile:is([aria-pressed=&quot;true&quot;], [aria-selected=&quot;true&quot;], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#widget &gt; svg {
+  width: 100%;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html&gt;body{padding:0}&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div id=&quot;hydra-rewrite&quot;&gt;
+  &lt;section id=&quot;tutorial-view&quot; class=&quot;hydra-view&quot; aria-label=&quot;新手教学&quot;&gt;
+    &lt;div class=&quot;card hydra-tutorial-card&quot;&gt;
+      &lt;div class=&quot;hydra-tutorial-copy&quot;&gt;
+        &lt;span id=&quot;tutorial-step&quot; class=&quot;viz-badge&quot;&gt;教学关 · 第 1 刀&lt;/span&gt;
+        &lt;h2 id=&quot;tutorial-title&quot;&gt;只砍最外面的头&lt;/h2&gt;
+        &lt;p id=&quot;tutorial-text&quot;&gt;发光的蓝球是末端头。先砍 H1：它紧贴身体，不会再生。&lt;/p&gt;
+        &lt;div class=&quot;viz-row&quot;&gt;
+          &lt;button id=&quot;tutorial-action&quot; class=&quot;btn btn-primary&quot; type=&quot;button&quot;&gt;砍掉 H1&lt;/button&gt;
+          &lt;button id=&quot;tutorial-skip&quot; class=&quot;btn btn-ghost&quot; type=&quot;button&quot;&gt;跳过教程&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;svg id=&quot;tutorial-tree&quot; class=&quot;tutorial-tree&quot; role=&quot;img&quot; aria-label=&quot;教学关树形图&quot;&gt;&lt;/svg&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section id=&quot;difficulty-view&quot; class=&quot;hydra-view&quot; hidden aria-label=&quot;难度选择&quot;&gt;
+    &lt;div class=&quot;hydra-difficulty-heading&quot;&gt;
+      &lt;div&gt;
+        &lt;h2&gt;选择难度&lt;/h2&gt;
+        &lt;p id=&quot;difficulty-note&quot; class=&quot;text-muted&quot;&gt;从一个短小的树形开始。&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;button id=&quot;replay-tutorial&quot; class=&quot;btn btn-ghost&quot; type=&quot;button&quot;&gt;重新学习规则&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;hydra-difficulty-grid&quot;&gt;
+      &lt;button class=&quot;btn viz-tile difficulty-choice&quot; data-difficulty=&quot;easy&quot; type=&quot;button&quot;&gt;
+        &lt;strong&gt;轻松&lt;/strong&gt;&lt;span class=&quot;text-small&quot;&gt;三颗根旁末端头&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button class=&quot;btn viz-tile difficulty-choice&quot; data-difficulty=&quot;normal&quot; type=&quot;button&quot;&gt;
+        &lt;strong&gt;标准&lt;/strong&gt;&lt;span class=&quot;text-small&quot;&gt;第一次见到再生&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button class=&quot;btn viz-tile difficulty-choice&quot; data-difficulty=&quot;hard&quot; type=&quot;button&quot;&gt;
+        &lt;strong&gt;挑战&lt;/strong&gt;&lt;span class=&quot;text-small&quot;&gt;更深的递归分支&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section id=&quot;game-view&quot; class=&quot;hydra-view&quot; hidden aria-label=&quot;九头蛇游戏&quot;&gt;
+    &lt;div class=&quot;viz-controls&quot; aria-label=&quot;游戏控制&quot;&gt;
+      &lt;label class=&quot;form-label&quot; for=&quot;difficulty-select&quot;&gt;
+        难度
+        &lt;select id=&quot;difficulty-select&quot; class=&quot;form-select&quot;&gt;
+          &lt;option value=&quot;easy&quot;&gt;轻松&lt;/option&gt;
+          &lt;option value=&quot;normal&quot; selected&gt;标准&lt;/option&gt;
+          &lt;option value=&quot;hard&quot;&gt;挑战&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/label&gt;
+      &lt;button id=&quot;restart-game&quot; class=&quot;btn&quot; type=&quot;button&quot;&gt;重新开局&lt;/button&gt;
+      &lt;button id=&quot;fit-tree&quot; class=&quot;btn btn-ghost&quot; type=&quot;button&quot;&gt;适配全树&lt;/button&gt;
+      &lt;button id=&quot;show-tutorial&quot; class=&quot;btn btn-ghost&quot; type=&quot;button&quot;&gt;新手教程&lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;hydra-game-layout&quot;&gt;
+      &lt;div class=&quot;card hydra-stage-card&quot;&gt;
+        &lt;canvas id=&quot;game-canvas&quot; class=&quot;game-canvas&quot; role=&quot;img&quot; aria-label=&quot;九头蛇树形结构&quot;&gt;&lt;/canvas&gt;
+        &lt;div class=&quot;text-small text-muted&quot;&gt;蓝球是末端头。拖动旋转；Shift + 拖动平移；滚轮缩放；点击蓝球选择。&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;card hydra-control-card&quot;&gt;
+        &lt;div class=&quot;hydra-metrics&quot; aria-label=&quot;当前局面&quot;&gt;
+          &lt;div&gt;&lt;span class=&quot;text-small text-muted&quot;&gt;已砍&lt;/span&gt;&lt;strong id=&quot;turn-value&quot;&gt;0&lt;/strong&gt;&lt;/div&gt;
+          &lt;div&gt;&lt;span class=&quot;text-small text-muted&quot;&gt;节点&lt;/span&gt;&lt;strong id=&quot;node-value&quot;&gt;0&lt;/strong&gt;&lt;/div&gt;
+          &lt;div&gt;&lt;span class=&quot;text-small text-muted&quot;&gt;末端头&lt;/span&gt;&lt;strong id=&quot;leaf-value&quot;&gt;0&lt;/strong&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;hydra-next-cut&quot;&gt;
+          &lt;span class=&quot;text-small text-muted&quot;&gt;这一刀&lt;/span&gt;
+          &lt;strong id=&quot;cut-effect&quot;&gt;选择一个末端头&lt;/strong&gt;
+          &lt;span id=&quot;cut-detail&quot; class=&quot;text-small&quot;&gt;&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;label class=&quot;form-label&quot; for=&quot;leaf-select&quot;&gt;
+          所选末端头
+          &lt;select id=&quot;leaf-select&quot; class=&quot;form-select&quot;&gt;&lt;/select&gt;
+        &lt;/label&gt;
+        &lt;button id=&quot;cut-leaf&quot; class=&quot;btn btn-primary btn-block&quot; type=&quot;button&quot;&gt;砍掉所选末端头&lt;/button&gt;
+        &lt;div id=&quot;game-message&quot; class=&quot;text-small&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+  #hydra-rewrite {
+    display: grid;
+    gap: 12px;
+  }
+
+  #hydra-rewrite .hydra-view[hidden] {
+    display: none;
+  }
+
+  #hydra-rewrite .hydra-tutorial-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 0.9fr);
+    gap: 18px;
+    align-items: center;
+  }
+
+  #hydra-rewrite .hydra-tutorial-copy {
+    display: grid;
+    gap: 10px;
+  }
+
+  #hydra-rewrite .hydra-tutorial-copy p {
+    max-width: 40rem;
+  }
+
+  #hydra-rewrite .tutorial-tree {
+    width: 100%;
+    min-height: 220px;
+  }
+
+  #hydra-rewrite .tutorial-edge {
+    fill: none;
+    stroke: var(--muted-foreground);
+    stroke-linecap: round;
+    stroke-width: 2;
+  }
+
+  #hydra-rewrite .tutorial-body {
+    fill: var(--muted);
+    stroke: var(--foreground);
+    stroke-width: 1.5;
+  }
+
+  #hydra-rewrite .tutorial-inner {
+    fill: var(--card);
+    stroke: var(--foreground);
+    stroke-width: 1.5;
+  }
+
+  #hydra-rewrite .tutorial-leaf {
+    fill: var(--accent);
+    stroke: var(--primary);
+    stroke-width: 1.5;
+  }
+
+  #hydra-rewrite .tutorial-target .tutorial-leaf {
+    fill: var(--primary);
+    stroke: var(--ring);
+    stroke-width: 3;
+  }
+
+  #hydra-rewrite .tutorial-target {
+    cursor: pointer;
+  }
+
+  #hydra-rewrite .tutorial-label,
+  #hydra-rewrite .tutorial-note {
+    fill: var(--foreground);
+    font-size: 13px;
+    font-weight: 500;
+    pointer-events: none;
+    text-anchor: middle;
+  }
+
+  #hydra-rewrite .tutorial-note {
+    fill: var(--muted-foreground);
+  }
+
+  #hydra-rewrite .hydra-difficulty-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  #hydra-rewrite .hydra-difficulty-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  #hydra-rewrite .difficulty-choice {
+    display: grid;
+    justify-items: start;
+    gap: 4px;
+    min-height: 76px;
+    padding: 12px;
+    text-align: start;
+  }
+
+  #hydra-rewrite .hydra-game-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(235px, 0.35fr);
+    gap: 12px;
+    align-items: start;
+  }
+
+  #hydra-rewrite .hydra-stage-card {
+    display: grid;
+    gap: 6px;
+  }
+
+  #hydra-rewrite .game-canvas {
+    display: block;
+    width: 100%;
+    height: min(62vw, 480px);
+    min-height: 330px;
+    cursor: grab;
+    touch-action: none;
+  }
+
+  #hydra-rewrite .game-canvas:active {
+    cursor: grabbing;
+  }
+
+  #hydra-rewrite .hydra-control-card {
+    display: grid;
+    gap: 12px;
+  }
+
+  #hydra-rewrite .hydra-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  #hydra-rewrite .hydra-metrics &gt; div {
+    display: grid;
+    gap: 2px;
+  }
+
+  #hydra-rewrite .hydra-metrics strong {
+    font-size: var(--font-size-h2);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #hydra-rewrite .hydra-next-cut {
+    display: grid;
+    gap: 2px;
+    padding-block: 10px;
+    border-block: 1px solid var(--border);
+  }
+
+  @media (max-width: 620px) {
+    #hydra-rewrite .hydra-tutorial-card,
+    #hydra-rewrite .hydra-game-layout,
+    #hydra-rewrite .hydra-difficulty-grid {
+      grid-template-columns: 1fr;
+    }
+
+    #hydra-rewrite .game-canvas {
+      height: 360px;
+      min-height: 0;
+    }
+  }
+&lt;/style&gt;
+
+&lt;script&gt;
+  (() =&gt; {
+    const root = document.getElementById(&quot;hydra-rewrite&quot;);
+    const tutorialView = root.querySelector(&quot;#tutorial-view&quot;);
+    const difficultyView = root.querySelector(&quot;#difficulty-view&quot;);
+    const gameView = root.querySelector(&quot;#game-view&quot;);
+    const tutorialStep = root.querySelector(&quot;#tutorial-step&quot;);
+    const tutorialTitle = root.querySelector(&quot;#tutorial-title&quot;);
+    const tutorialText = root.querySelector(&quot;#tutorial-text&quot;);
+    const tutorialAction = root.querySelector(&quot;#tutorial-action&quot;);
+    const tutorialSkip = root.querySelector(&quot;#tutorial-skip&quot;);
+    const tutorialTree = root.querySelector(&quot;#tutorial-tree&quot;);
+    const difficultyNote = root.querySelector(&quot;#difficulty-note&quot;);
+    const replayTutorial = root.querySelector(&quot;#replay-tutorial&quot;);
+    const difficultyButtons = [...root.querySelectorAll(&quot;.difficulty-choice&quot;)];
+    const difficultySelect = root.querySelector(&quot;#difficulty-select&quot;);
+    const restartButton = root.querySelector(&quot;#restart-game&quot;);
+    const fitButton = root.querySelector(&quot;#fit-tree&quot;);
+    const showTutorial = root.querySelector(&quot;#show-tutorial&quot;);
+    const canvas = root.querySelector(&quot;#game-canvas&quot;);
+    const context = canvas.getContext(&quot;2d&quot;);
+    const turnValue = root.querySelector(&quot;#turn-value&quot;);
+    const nodeValue = root.querySelector(&quot;#node-value&quot;);
+    const leafValue = root.querySelector(&quot;#leaf-value&quot;);
+    const cutEffect = root.querySelector(&quot;#cut-effect&quot;);
+    const cutDetail = root.querySelector(&quot;#cut-detail&quot;);
+    const leafSelect = root.querySelector(&quot;#leaf-select&quot;);
+    const cutButton = root.querySelector(&quot;#cut-leaf&quot;);
+    const gameMessage = root.querySelector(&quot;#game-message&quot;);
+    const colorProbe = document.createElement(&quot;span&quot;);
+    colorProbe.className = &quot;sr-only&quot;;
+    root.append(colorProbe);
+
+    const onboardingKey = &quot;hydra-onboarding-v3-complete&quot;;
+    const numberFormat = new Intl.NumberFormat(&quot;zh-CN&quot;);
+    const formatCount = (value) =&gt; numberFormat.format(value);
+    const difficultyShapes = {
+      easy: { label: &quot;轻松&quot;, children: [{}, {}, {}] },
+      normal: { label: &quot;标准&quot;, children: [{}, { children: [{}, {}] }] },
+      hard: { label: &quot;挑战&quot;, children: [{}, { children: [{ children: [{}, {}] }] }, { children: [{}, {}] }] },
+    };
+
+    let nextId = 1;
+    let tree = null;
+    let turn = 0;
+    let selectedId = null;
+    let currentDifficulty = &quot;normal&quot;;
+    let message = &quot;&quot;;
+    let layout = { nodes: [], edges: [], radius: 1 };
+    let fitScale = 1;
+    let screenNodes = [];
+    const camera = { yaw: -0.62, pitch: -0.24, zoom: 1, panX: 0, panY: 0, distance: 40 };
+    const pointers = new Map();
+    let drag = null;
+    let tutorialPhase = 0;
+    let tutorialRemaining = 3;
+    const birthTimes = new Map();
+    let animationFrame = null;
+
+    const createNode = (children = []) =&gt; {
+      const index = nextId++;
+      return { id: `h${index}`, label: `H${index}`, children };
+    };
+
+    const buildNode = (shape) =&gt; createNode((shape.children || []).map(buildNode));
+    const buildTree = (shape) =&gt; ({ id: &quot;body&quot;, label: &quot;身体&quot;, children: (shape.children || []).map(buildNode) });
+    const cloneSubtree = (node) =&gt; createNode(node.children.map(cloneSubtree));
+
+    const markNewBranch = (node, time) =&gt; {
+      birthTimes.set(node.id, time);
+      node.children.forEach((child) =&gt; markNewBranch(child, time));
+    };
+
+    const startBirthAnimation = () =&gt; {
+      if (animationFrame != null || birthTimes.size === 0) return;
+      const tick = (time = performance.now()) =&gt; {
+        drawTree(time);
+        const hasActiveBirth = [...birthTimes.values()].some((startedAt) =&gt; time - startedAt &lt; 1050);
+        if (hasActiveBirth) animationFrame = requestAnimationFrame(tick);
+        else animationFrame = null;
+      };
+      animationFrame = requestAnimationFrame(tick);
+    };
+
+    const walk = (node, callback, depth = 0) =&gt; {
+      callback(node, depth);
+      node.children.forEach((child) =&gt; walk(child, callback, depth + 1));
+    };
+
+    const findNode = (id) =&gt; {
+      let found = null;
+      walk(tree, (node) =&gt; { if (node.id === id) found = node; });
+      return found;
+    };
+
+    const findParent = (id, node = tree) =&gt; {
+      for (const child of node.children) {
+        if (child.id === id) return node;
+        const found = findParent(id, child);
+        if (found) return found;
+      }
+      return null;
+    };
+
+    const getLeaves = () =&gt; {
+      const leaves = [];
+      walk(tree, (node) =&gt; {
+        if (node.id !== &quot;body&quot; &amp;&amp; node.children.length === 0) leaves.push(node);
+      });
+      return leaves;
+    };
+
+    const getStats = () =&gt; {
+      let nodes = 0;
+      let leaves = 0;
+      walk(tree, (node) =&gt; {
+        if (node.id === &quot;body&quot;) return;
+        nodes += 1;
+        if (node.children.length === 0) leaves += 1;
+      });
+      return { nodes, leaves };
+    };
+
+    const resolveColor = (token) =&gt; {
+      colorProbe.style.color = `var(${token})`;
+      return getComputedStyle(colorProbe).color;
+    };
+
+    const colors = () =&gt; ({
+      foreground: resolveColor(&quot;--foreground&quot;),
+      background: resolveColor(&quot;--background&quot;),
+      primary: resolveColor(&quot;--primary&quot;),
+      accent: resolveColor(&quot;--accent&quot;),
+      muted: resolveColor(&quot;--muted-foreground&quot;),
+      ring: resolveColor(&quot;--ring&quot;),
+    });
+
+    const buildLayout = () =&gt; {
+      const ranges = new Map();
+      let leafCursor = 0;
+      let maxDepth = 0;
+      const measure = (node, depth) =&gt; {
+        const start = leafCursor;
+        maxDepth = Math.max(maxDepth, depth);
+        if (node.children.length === 0) leafCursor += 1;
+        else node.children.forEach((child) =&gt; measure(child, depth + 1));
+        ranges.set(node.id, { start, end: leafCursor, depth });
+      };
+      measure(tree, 0);
+      const leafCount = Math.max(1, leafCursor);
+      const outerRadius = Math.max(6, leafCount * 0.22);
+      const depthDenominator = Math.max(1, maxDepth);
+      const sceneNodes = [];
+      const edges = [];
+      const place = (node) =&gt; {
+        const range = ranges.get(node.id);
+        const center = (range.start + range.end - 1) / 2;
+        const angle = (center / leafCount) * Math.PI * 2 - Math.PI / 2;
+        const level = range.depth / depthDenominator;
+        const radial = node.id === &quot;body&quot; ? 0 : outerRadius * (0.16 + level * 0.84);
+        const point = {
+          node,
+          x: radial * Math.cos(angle),
+          y: outerRadius * level * 0.42,
+          z: radial * Math.sin(angle),
+          isLeaf: node.id !== &quot;body&quot; &amp;&amp; node.children.length === 0,
+        };
+        sceneNodes.push(point);
+        node.children.forEach((child) =&gt; {
+          const childPoint = place(child);
+          edges.push({ from: point, to: childPoint });
+        });
+        return point;
+      };
+      place(tree);
+      layout = { nodes: sceneNodes, edges, radius: outerRadius * 1.2 + 8 };
+    };
+
+    const resizeCanvas = () =&gt; {
+      const rect = canvas.getBoundingClientRect();
+      const ratio = window.devicePixelRatio || 1;
+      const width = Math.max(1, Math.round(rect.width));
+      const height = Math.max(1, Math.round(rect.height));
+      if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(height * ratio);
+      }
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      return { width, height };
+    };
+
+    const fitTree = () =&gt; {
+      const rect = canvas.getBoundingClientRect();
+      fitScale = Math.max(0.04, Math.min((rect.width - 30) / (layout.radius * 2), (rect.height - 30) / (layout.radius * 1.7)));
+      camera.zoom = 1;
+      camera.panX = 0;
+      camera.panY = 0;
+      camera.distance = layout.radius * 3.2 + 18;
+    };
+
+    const drawBall = (item, palette, birthProgress = null) =&gt; {
+      const pulse = birthProgress == null ? 0 : 1 - birthProgress;
+      const radius = item.radius * (1 + pulse * pulse * 0.58);
+      if (birthProgress != null) {
+        context.globalAlpha = 0.78 * pulse;
+        context.strokeStyle = palette.ring;
+        context.lineWidth = Math.max(1.5, radius * 0.18);
+        context.beginPath();
+        context.arc(item.x, item.y, radius + 7 * pulse, 0, Math.PI * 2);
+        context.stroke();
+      }
+      context.globalAlpha = item.node.id === &quot;body&quot; ? 0.92 : item.isLeaf ? 0.94 : 0.62;
+      context.fillStyle = item.node.id === &quot;body&quot; ? palette.foreground : item.isLeaf ? palette.primary : palette.muted;
+      context.beginPath();
+      context.arc(item.x, item.y, radius, 0, Math.PI * 2);
+      context.fill();
+      context.globalAlpha = 0.36;
+      context.fillStyle = palette.background;
+      context.beginPath();
+      context.arc(item.x - radius * 0.3, item.y - radius * 0.32, radius * 0.42, 0, Math.PI * 2);
+      context.fill();
+      if (item.node.id === selectedId) {
+        context.globalAlpha = 1;
+        context.strokeStyle = palette.ring;
+        context.lineWidth = Math.max(1.5, radius * 0.22);
+        context.beginPath();
+        context.arc(item.x, item.y, radius + 2, 0, Math.PI * 2);
+        context.stroke();
+      }
+      context.globalAlpha = 1;
+    };
+
+    const projectPoint = (point, width, height) =&gt; {
+      const yawCos = Math.cos(camera.yaw);
+      const yawSin = Math.sin(camera.yaw);
+      const pitchCos = Math.cos(camera.pitch);
+      const pitchSin = Math.sin(camera.pitch);
+      const rotatedX = point.x * yawCos - point.z * yawSin;
+      const yawZ = point.x * yawSin + point.z * yawCos;
+      const rotatedY = point.y * pitchCos - yawZ * pitchSin;
+      const rotatedZ = point.y * pitchSin + yawZ * pitchCos;
+      const perspective = camera.distance / Math.max(2, camera.distance - rotatedZ);
+      const scale = fitScale * camera.zoom * perspective;
+      return {
+        x: width / 2 + camera.panX + rotatedX * scale,
+        y: height / 2 + camera.panY - rotatedY * scale,
+        z: rotatedZ,
+        scale,
+      };
+    };
+
+    const drawTree = (time = performance.now()) =&gt; {
+      if (gameView.hidden) return;
+      const { width, height } = resizeCanvas();
+      const palette = colors();
+      context.clearRect(0, 0, width, height);
+      const projected = new Map();
+      layout.nodes.forEach((item) =&gt; projected.set(item, projectPoint(item, width, height)));
+      context.strokeStyle = palette.muted;
+      context.globalAlpha = 0.42;
+      context.lineWidth = 1;
+      layout.edges.forEach((edge) =&gt; {
+        const from = projected.get(edge.from);
+        const to = projected.get(edge.to);
+        context.beginPath();
+        context.moveTo(from.x, from.y);
+        context.lineTo(to.x, to.y);
+        context.stroke();
+      });
+      screenNodes = layout.nodes.map((item) =&gt; {
+        const point = projected.get(item);
+        return {
+          ...item,
+          x: point.x,
+          y: point.y,
+          z: point.z,
+          radius: Math.max(1.35, Math.min(18, (item.node.id === &quot;body&quot; ? 0.6 : item.isLeaf ? 0.38 : 0.31) * point.scale)),
+        };
+      }).sort((a, b) =&gt; a.z - b.z);
+      screenNodes.forEach((item) =&gt; {
+        const startedAt = birthTimes.get(item.node.id);
+        const birthProgress = startedAt == null ? null : Math.min(1, Math.max(0, (time - startedAt) / 1050));
+        if (birthProgress === 1) birthTimes.delete(item.node.id);
+        drawBall(item, palette, birthProgress);
+      });
+      const selected = screenNodes.find((item) =&gt; item.node.id === selectedId);
+      const body = screenNodes.find((item) =&gt; item.node.id === &quot;body&quot;);
+      context.fillStyle = palette.foreground;
+      context.textAlign = &quot;center&quot;;
+      context.font = &quot;12px system-ui, sans-serif&quot;;
+      if (body &amp;&amp; body.radius &gt;= 7) context.fillText(&quot;身体&quot;, body.x, body.y + body.radius + 16);
+      if (selected &amp;&amp; selected.radius &gt;= 7) context.fillText(selected.node.label, selected.x, selected.y - selected.radius - 8);
+      context.globalAlpha = 1;
+    };
+
+    const updateLeafSelect = (leaves) =&gt; {
+      if (leaves.length === 0) {
+        leafSelect.innerHTML = &#x27;&lt;option value=&quot;&quot;&gt;游戏结束&lt;/option&gt;&#x27;;
+        leafSelect.disabled = true;
+        return;
+      }
+      leafSelect.disabled = false;
+      leafSelect.innerHTML = leaves.map((leaf) =&gt; `&lt;option value=&quot;${leaf.id}&quot;&gt;${leaf.label}&lt;/option&gt;`).join(&quot;&quot;);
+      leafSelect.value = selectedId;
+    };
+
+    const renderGame = ({ rebuild = false, fit = false } = {}) =&gt; {
+      const leaves = getLeaves();
+      const stats = getStats();
+      if (leaves.length &gt; 0 &amp;&amp; !leaves.some((leaf) =&gt; leaf.id === selectedId)) selectedId = leaves[0].id;
+      if (rebuild) buildLayout();
+      if (fit) fitTree();
+      turnValue.textContent = formatCount(turn);
+      nodeValue.textContent = formatCount(stats.nodes);
+      leafValue.textContent = formatCount(stats.leaves);
+      updateLeafSelect(leaves);
+      if (leaves.length === 0) {
+        cutEffect.textContent = &quot;获胜&quot;;
+        cutDetail.textContent = &quot;身体之外已无头。&quot;;
+        cutButton.disabled = true;
+      } else {
+        const parent = findParent(selectedId);
+        const copies = parent?.id === &quot;body&quot; ? 0 : turn + 1;
+        cutEffect.textContent = copies === 0 ? &quot;永久消失&quot; : `新增 ${formatCount(copies)} 份副本`;
+        cutDetail.textContent = copies === 0
+          ? &quot;它紧贴身体，不会复制。&quot;
+          : `第 ${formatCount(turn + 1)} 刀：父分支保留，再新增 ${formatCount(copies)} 份。`;
+        cutButton.disabled = false;
+      }
+      gameMessage.textContent = message;
+      drawTree();
+    };
+
+    const cutLeaf = () =&gt; {
+      const target = findNode(selectedId);
+      const parent = target ? findParent(target.id) : null;
+      if (!target || !parent || target.children.length !== 0) return;
+      const cutNumber = turn + 1;
+      const targetLabel = target.label;
+      parent.children = parent.children.filter((child) =&gt; child.id !== target.id);
+      let copies = 0;
+      if (parent.id !== &quot;body&quot;) {
+        const grandparent = findParent(parent.id);
+        const bornAt = performance.now();
+        for (let index = 0; index &lt; cutNumber; index += 1) {
+          const clone = cloneSubtree(parent);
+          grandparent.children.push(clone);
+          markNewBranch(clone, bornAt);
+        }
+        copies = cutNumber;
+      }
+      turn = cutNumber;
+      selectedId = getLeaves()[0]?.id ?? null;
+      message = copies === 0
+        ? `第 ${formatCount(turn)} 刀：${targetLabel} 紧贴身体，永久消失。`
+        : `第 ${formatCount(turn)} 刀：${targetLabel} 被砍，父分支保留，并新增 ${formatCount(copies)} 份副本。`;
+      renderGame({ rebuild: true, fit: false });
+      startBirthAnimation();
+    };
+
+    const startLevel = (difficulty) =&gt; {
+      currentDifficulty = difficulty;
+      difficultySelect.value = difficulty;
+      nextId = 1;
+      birthTimes.clear();
+      if (animationFrame != null &amp;&amp; typeof cancelAnimationFrame === &quot;function&quot;) cancelAnimationFrame(animationFrame);
+      animationFrame = null;
+      tree = buildTree(difficultyShapes[difficulty]);
+      turn = 0;
+      selectedId = getLeaves()[0]?.id ?? null;
+      message = `已开始${difficultyShapes[difficulty].label}难度。`;
+      tutorialView.hidden = true;
+      difficultyView.hidden = true;
+      gameView.hidden = false;
+      buildLayout();
+      const renderAfterLayout = () =&gt; renderGame({ fit: true });
+      if (typeof requestAnimationFrame === &quot;function&quot;) requestAnimationFrame(renderAfterLayout);
+      else renderAfterLayout();
+    };
+
+    const tutorialScene = () =&gt; {
+      if (tutorialPhase === 0) {
+        return {
+          step: &quot;教学关 · 第 1 刀&quot;,
+          title: &quot;只砍最外面的头&quot;,
+          text: &quot;发光的蓝球是末端头。砍 H1：它紧贴身体，不会再生。&quot;,
+          action: &quot;砍掉 H1&quot;,
+          art: `
+            &lt;title&gt;砍掉紧贴身体的末端头&lt;/title&gt;
+            &lt;path class=&quot;tutorial-edge&quot; d=&quot;M 170 176 L 80 100 M 170 176 L 260 120 L 260 62&quot; /&gt;
+            &lt;rect class=&quot;tutorial-body&quot; x=&quot;140&quot; y=&quot;160&quot; width=&quot;60&quot; height=&quot;32&quot; rx=&quot;14&quot; /&gt;
+            &lt;text class=&quot;tutorial-label&quot; x=&quot;170&quot; y=&quot;181&quot;&gt;身体&lt;/text&gt;
+            &lt;g class=&quot;tutorial-target&quot; data-tutorial-action=&quot;next&quot;&gt;&lt;circle class=&quot;tutorial-leaf&quot; cx=&quot;80&quot; cy=&quot;100&quot; r=&quot;21&quot; /&gt;&lt;text class=&quot;tutorial-label&quot; x=&quot;80&quot; y=&quot;105&quot;&gt;H1&lt;/text&gt;&lt;/g&gt;
+            &lt;circle class=&quot;tutorial-inner&quot; cx=&quot;260&quot; cy=&quot;120&quot; r=&quot;21&quot; /&gt;&lt;text class=&quot;tutorial-label&quot; x=&quot;260&quot; y=&quot;125&quot;&gt;H2&lt;/text&gt;
+            &lt;circle class=&quot;tutorial-leaf&quot; cx=&quot;260&quot; cy=&quot;62&quot; r=&quot;21&quot; /&gt;&lt;text class=&quot;tutorial-label&quot; x=&quot;260&quot; y=&quot;67&quot;&gt;H3&lt;/text&gt;
+            &lt;text class=&quot;tutorial-note&quot; x=&quot;80&quot; y=&quot;142&quot;&gt;砍这里&lt;/text&gt;
+          `,
+        };
+      }
+      if (tutorialPhase === 1) {
+        return {
+          step: &quot;教学关 · 第 2 刀&quot;,
+          title: &quot;有祖父，才会复制&quot;,
+          text: &quot;现在砍 H3。这是第 2 刀；H2 会保留，并在身体上新增 2 份 H2 副本。&quot;,
+          action: &quot;砍掉 H3&quot;,
+          art: `
+            &lt;title&gt;砍掉有祖父的末端头&lt;/title&gt;
+            &lt;path class=&quot;tutorial-edge&quot; d=&quot;M 170 176 L 170 118 L 170 60&quot; /&gt;
+            &lt;rect class=&quot;tutorial-body&quot; x=&quot;140&quot; y=&quot;160&quot; width=&quot;60&quot; height=&quot;32&quot; rx=&quot;14&quot; /&gt;
+            &lt;text class=&quot;tutorial-label&quot; x=&quot;170&quot; y=&quot;181&quot;&gt;身体&lt;/text&gt;
+            &lt;circle class=&quot;tutorial-inner&quot; cx=&quot;170&quot; cy=&quot;118&quot; r=&quot;21&quot; /&gt;&lt;text class=&quot;tutorial-label&quot; x=&quot;170&quot; y=&quot;123&quot;&gt;H2&lt;/text&gt;
+            &lt;g class=&quot;tutorial-target&quot; data-tutorial-action=&quot;next&quot;&gt;&lt;circle class=&quot;tutorial-leaf&quot; cx=&quot;170&quot; cy=&quot;60&quot; r=&quot;21&quot; /&gt;&lt;text class=&quot;tutorial-label&quot; x=&quot;170&quot; y=&quot;65&quot;&gt;H3&lt;/text&gt;&lt;/g&gt;
+            &lt;text class=&quot;tutorial-note&quot; x=&quot;170&quot; y=&quot;30&quot;&gt;第 2 刀 · 新增 2 份&lt;/text&gt;
+          `,
+        };
+      }
+      const positions = [88, 170, 252].slice(0, tutorialRemaining);
+      return {
+        step: &quot;教学关 · 清理身体旁的头&quot;,
+        title: &quot;最后只剩下根旁末端头&quot;,
+        text: `这 ${tutorialRemaining} 颗头都紧贴身体。把它们砍完就通关了。`,
+        action: `再砍 1 颗（还剩 ${tutorialRemaining}）`,
+        art: `
+          &lt;title&gt;砍掉根旁的末端头&lt;/title&gt;
+          ${positions.map((x) =&gt; `&lt;path class=&quot;tutorial-edge&quot; d=&quot;M 170 176 L ${x} 92&quot; /&gt;`).join(&quot;&quot;)}
+          &lt;rect class=&quot;tutorial-body&quot; x=&quot;140&quot; y=&quot;160&quot; width=&quot;60&quot; height=&quot;32&quot; rx=&quot;14&quot; /&gt;
+          &lt;text class=&quot;tutorial-label&quot; x=&quot;170&quot; y=&quot;181&quot;&gt;身体&lt;/text&gt;
+          ${positions.map((x, index) =&gt; `&lt;g class=&quot;tutorial-target&quot; data-tutorial-action=&quot;next&quot;&gt;&lt;circle class=&quot;tutorial-leaf&quot; cx=&quot;${x}&quot; cy=&quot;92&quot; r=&quot;21&quot; /&gt;&lt;text class=&quot;tutorial-label&quot; x=&quot;${x}&quot; y=&quot;97&quot;&gt;H2&lt;/text&gt;&lt;/g&gt;`).join(&quot;&quot;)}
+          &lt;text class=&quot;tutorial-note&quot; x=&quot;170&quot; y=&quot;42&quot;&gt;原来的 1 份 + 新增的 2 份&lt;/text&gt;
+        `,
+      };
+    };
+
+    const renderTutorial = () =&gt; {
+      const scene = tutorialScene();
+      tutorialStep.textContent = scene.step;
+      tutorialTitle.textContent = scene.title;
+      tutorialText.textContent = scene.text;
+      tutorialAction.textContent = scene.action;
+      tutorialTree.innerHTML = scene.art;
+    };
+
+    const markOnboardingDone = () =&gt; {
+      try { localStorage.setItem(onboardingKey, &quot;true&quot;); } catch { /* 本次会话仍可正常继续。 */ }
+    };
+
+    const startTutorial = () =&gt; {
+      tutorialPhase = 0;
+      tutorialRemaining = 3;
+      gameView.hidden = true;
+      difficultyView.hidden = true;
+      tutorialView.hidden = false;
+      renderTutorial();
+    };
+
+    const showDifficulty = (note) =&gt; {
+      tutorialView.hidden = true;
+      gameView.hidden = true;
+      difficultyView.hidden = false;
+      difficultyNote.textContent = note;
+    };
+
+    const advanceTutorial = () =&gt; {
+      if (tutorialPhase &lt; 2) {
+        tutorialPhase += 1;
+        renderTutorial();
+        return;
+      }
+      tutorialRemaining -= 1;
+      if (tutorialRemaining &gt; 0) {
+        renderTutorial();
+      } else {
+        markOnboardingDone();
+        showDifficulty(&quot;教学关完成：现在选一个难度开始。 &quot;);
+      }
+    };
+
+    const selectLeaf = (id) =&gt; {
+      const node = findNode(id);
+      if (!node || node.id === &quot;body&quot; || node.children.length !== 0) return;
+      selectedId = id;
+      renderGame();
+    };
+
+    const pointerPosition = (event) =&gt; {
+      const rect = canvas.getBoundingClientRect();
+      return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    };
+
+    canvas.addEventListener(&quot;pointerdown&quot;, (event) =&gt; {
+      const point = pointerPosition(event);
+      pointers.set(event.pointerId, point);
+      canvas.setPointerCapture(event.pointerId);
+      drag = { ...point, startX: point.x, startY: point.y, moved: false, pan: event.shiftKey || event.button !== 0 };
+    });
+
+    canvas.addEventListener(&quot;pointermove&quot;, (event) =&gt; {
+      if (!pointers.has(event.pointerId) || !drag) return;
+      const point = pointerPosition(event);
+      pointers.set(event.pointerId, point);
+      const dx = point.x - drag.x;
+      const dy = point.y - drag.y;
+      if (Math.hypot(point.x - drag.startX, point.y - drag.startY) &gt; 4) drag.moved = true;
+      if (drag.pan) {
+        camera.panX += dx;
+        camera.panY += dy;
+      } else {
+        camera.yaw += dx * 0.008;
+        camera.pitch = Math.max(-1.35, Math.min(1.35, camera.pitch + dy * 0.008));
+      }
+      drag.x = point.x;
+      drag.y = point.y;
+      drawTree();
+    });
+
+    const finishPointer = (event) =&gt; {
+      const point = pointerPosition(event);
+      const didClick = drag &amp;&amp; !drag.moved;
+      pointers.delete(event.pointerId);
+      drag = null;
+      if (!didClick) return;
+      const hit = [...screenNodes].reverse().find((item) =&gt; item.isLeaf &amp;&amp; Math.hypot(item.x - point.x, item.y - point.y) &lt;= item.radius + 6);
+      if (hit) selectLeaf(hit.node.id);
+    };
+
+    canvas.addEventListener(&quot;pointerup&quot;, finishPointer);
+    canvas.addEventListener(&quot;pointercancel&quot;, finishPointer);
+    canvas.addEventListener(&quot;contextmenu&quot;, (event) =&gt; event.preventDefault());
+    canvas.addEventListener(&quot;wheel&quot;, (event) =&gt; {
+      event.preventDefault();
+      const factor = Math.exp(-event.deltaY * 0.0012);
+      camera.zoom = Math.max(0.04, Math.min(80, camera.zoom * factor));
+      drawTree();
+    }, { passive: false });
+
+    tutorialAction.addEventListener(&quot;click&quot;, advanceTutorial);
+    tutorialTree.addEventListener(&quot;click&quot;, (event) =&gt; {
+      if (event.target.closest(&quot;[data-tutorial-action]&quot;)) advanceTutorial();
+    });
+    tutorialSkip.addEventListener(&quot;click&quot;, () =&gt; {
+      markOnboardingDone();
+      showDifficulty(&quot;已跳过教学：随时可以重新学习规则。 &quot;);
+    });
+    replayTutorial.addEventListener(&quot;click&quot;, startTutorial);
+    difficultyButtons.forEach((button) =&gt; button.addEventListener(&quot;click&quot;, () =&gt; startLevel(button.dataset.difficulty)));
+    restartButton.addEventListener(&quot;click&quot;, () =&gt; startLevel(currentDifficulty));
+    fitButton.addEventListener(&quot;click&quot;, () =&gt; { fitTree(); drawTree(); });
+    showTutorial.addEventListener(&quot;click&quot;, startTutorial);
+    difficultySelect.addEventListener(&quot;change&quot;, () =&gt; startLevel(difficultySelect.value));
+    leafSelect.addEventListener(&quot;change&quot;, () =&gt; selectLeaf(leafSelect.value));
+    cutButton.addEventListener(&quot;click&quot;, cutLeaf);
+    if (typeof ResizeObserver !== &quot;undefined&quot;) new ResizeObserver(() =&gt; { if (!gameView.hidden) { fitTree(); drawTree(); } }).observe(canvas);
+
+    let hasSeenOnboarding = false;
+    try { hasSeenOnboarding = localStorage.getItem(onboardingKey) === &quot;true&quot;; } catch { hasSeenOnboarding = false; }
+    if (hasSeenOnboarding) showDifficulty(&quot;选择一个难度开始。 &quot;);
+    else startTutorial();
+  })();
+&lt;/script&gt;
+
+&lt;script src=&quot;https://unpkg.com/@floating-ui/core@1.7.3/dist/floating-ui.core.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://unpkg.com/@floating-ui/dom@1.7.4/dist/floating-ui.dom.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  if (window.FloatingUIDOM == null) {
+    return;
+  }
+  const { autoUpdate, computePosition, flip, offset, shift, size } =
+    window.FloatingUIDOM;
+  const tooltipPlacements = new Set([&quot;top&quot;, &quot;right&quot;, &quot;bottom&quot;, &quot;left&quot;]);
+  const tooltipId = `codex-visualization-tooltip-${
+    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
+  }`;
+  const tooltipGap = 5;
+  const hoverDelay = 700;
+  const skipDelay = 300;
+  let activeTrigger = null;
+  let pendingTrigger = null;
+  let tooltip = null;
+  let openTimeout = null;
+  let autoUpdateCleanup = null;
+  let positionRequest = 0;
+  let skipDelayUntil = 0;
+
+  const getTrigger = (target) =&gt;
+    target?.nodeType === Node.ELEMENT_NODE
+      ? target.closest(&quot;[data-tooltip]&quot;)
+      : null;
+  const containsTarget = (trigger, target) =&gt;
+    target?.nodeType != null &amp;&amp; trigger.contains(target);
+  const getContent = (trigger) =&gt;
+    trigger.getAttribute(&quot;data-tooltip&quot;)?.trim() ?? &quot;&quot;;
+  const getPlacement = (trigger) =&gt; {
+    const placement = trigger.getAttribute(&quot;data-tooltip-placement&quot;);
+    return tooltipPlacements.has(placement) ? placement : &quot;top&quot;;
+  };
+  const getTooltip = () =&gt; {
+    if (tooltip == null) {
+      tooltip = document.createElement(&quot;div&quot;);
+      tooltip.id = tooltipId;
+      tooltip.className = &quot;tooltip&quot;;
+      tooltip.setAttribute(&quot;role&quot;, &quot;tooltip&quot;);
+    }
+    return tooltip;
+  };
+  const setDescribedBy = (trigger, described) =&gt; {
+    const ids = new Set(
+      (trigger.getAttribute(&quot;aria-describedby&quot;) ?? &quot;&quot;)
+        .split(/\s+/)
+        .filter(Boolean),
+    );
+    if (described) {
+      ids.add(tooltipId);
+    } else {
+      ids.delete(tooltipId);
+    }
+    if (ids.size === 0) {
+      trigger.removeAttribute(&quot;aria-describedby&quot;);
+    } else {
+      trigger.setAttribute(&quot;aria-describedby&quot;, [...ids].join(&quot; &quot;));
+    }
+  };
+  const clearOpenTimeout = () =&gt; {
+    if (openTimeout != null) {
+      window.clearTimeout(openTimeout);
+      openTimeout = null;
+    }
+    pendingTrigger = null;
+  };
+  const closeTooltip = (activateSkipDelay = true) =&gt; {
+    clearOpenTimeout();
+    positionRequest += 1;
+    autoUpdateCleanup?.();
+    autoUpdateCleanup = null;
+    if (activeTrigger == null) {
+      return;
+    }
+    setDescribedBy(activeTrigger, false);
+    activeTrigger = null;
+    tooltip?.remove();
+    if (activateSkipDelay) {
+      skipDelayUntil = Date.now() + skipDelay;
+    }
+  };
+  const updatePosition = (trigger, floating) =&gt; {
+    const request = ++positionRequest;
+    void computePosition(trigger, floating, {
+      middleware: [
+        offset(tooltipGap),
+        flip({ padding: tooltipGap }),
+        shift({ padding: tooltipGap }),
+        size({
+          padding: tooltipGap,
+          apply({ availableHeight, availableWidth, elements }) {
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-width&quot;,
+              `${Math.max(0, availableWidth)}px`,
+            );
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-height&quot;,
+              `${Math.max(0, availableHeight)}px`,
+            );
+          },
+        }),
+      ],
+      placement: getPlacement(trigger),
+      strategy: &quot;fixed&quot;,
+    })
+      .then(({ x, y }) =&gt; {
+        if (activeTrigger !== trigger || request !== positionRequest) {
+          return;
+        }
+        const scale = window.devicePixelRatio || 1;
+        floating.style.transform = `translate(${Math.round(x * scale) / scale}px, ${Math.round(y * scale) / scale}px)`;
+        floating.style.visibility = &quot;visible&quot;;
+      })
+      .catch(() =&gt; {
+        if (activeTrigger === trigger &amp;&amp; request === positionRequest) {
+          closeTooltip(false);
+        }
+      });
+  };
+  const openTooltip = (trigger) =&gt; {
+    const content = getContent(trigger);
+    if (!trigger.isConnected || content.length === 0) {
+      return;
+    }
+    clearOpenTimeout();
+    if (activeTrigger === trigger) {
+      return;
+    }
+    closeTooltip();
+    const floating = getTooltip();
+    floating.textContent = content;
+    floating.style.visibility = &quot;hidden&quot;;
+    floating.style.transform = &quot;translate(0, 0)&quot;;
+    document.body.appendChild(floating);
+    activeTrigger = trigger;
+    setDescribedBy(trigger, true);
+    autoUpdateCleanup = autoUpdate(trigger, floating, () =&gt; {
+      updatePosition(trigger, floating);
+    });
+  };
+  const requestOpen = (trigger, immediate = false) =&gt; {
+    if (
+      getContent(trigger).length === 0 ||
+      activeTrigger === trigger ||
+      pendingTrigger === trigger
+    ) {
+      return;
+    }
+    clearOpenTimeout();
+    pendingTrigger = trigger;
+    const delay =
+      immediate || activeTrigger != null || Date.now() &lt; skipDelayUntil
+        ? 0
+        : hoverDelay;
+    if (delay === 0) {
+      openTooltip(trigger);
+      return;
+    }
+    openTimeout = window.setTimeout(() =&gt; {
+      openTimeout = null;
+      pendingTrigger = null;
+      openTooltip(trigger);
+    }, delay);
+  };
+  const handlePointerOpen = (event) =&gt; {
+    if (event.pointerType === &quot;touch&quot;) {
+      return;
+    }
+    const trigger = getTrigger(event.target);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    requestOpen(trigger);
+  };
+  const handleLeave = (event) =&gt; {
+    const trigger = getTrigger(event.target);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handleFocusIn = (event) =&gt; {
+    const trigger = getTrigger(event.target);
+    if (trigger?.matches(&quot;:focus-visible&quot;)) {
+      requestOpen(trigger, true);
+    }
+  };
+  const handleKeyDown = (event) =&gt; {
+    if (event.key === &quot;Escape&quot;) {
+      closeTooltip();
+    }
+  };
+  const handleContextMenu = (event) =&gt; {
+    const trigger = getTrigger(event.target);
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const destroy = () =&gt; {
+    closeTooltip(false);
+    document.removeEventListener(&quot;pointerover&quot;, handlePointerOpen);
+    document.removeEventListener(&quot;pointerout&quot;, handleLeave);
+    document.removeEventListener(&quot;focusin&quot;, handleFocusIn);
+    document.removeEventListener(&quot;focusout&quot;, handleLeave);
+    document.removeEventListener(&quot;keydown&quot;, handleKeyDown);
+    document.removeEventListener(&quot;contextmenu&quot;, handleContextMenu);
+    tooltip = null;
+  };
+
+  document.addEventListener(&quot;pointerover&quot;, handlePointerOpen);
+  document.addEventListener(&quot;pointerout&quot;, handleLeave);
+  document.addEventListener(&quot;focusin&quot;, handleFocusIn);
+  document.addEventListener(&quot;focusout&quot;, handleLeave);
+  document.addEventListener(&quot;keydown&quot;, handleKeyDown);
+  document.addEventListener(&quot;contextmenu&quot;, handleContextMenu);
+  window.addEventListener(&quot;pagehide&quot;, destroy, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-lucide&quot; async src=&quot;https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  const initialize = () =&gt; {
+    globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
+  };
+  if (globalThis.lucide != null) {
+    initialize();
+    return;
+  }
+  document
+    .getElementById(&quot;codex-visualization-lucide&quot;)
+    ?.addEventListener(&quot;load&quot;, initialize, { once: true });
+})();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+</body>
+</html>
